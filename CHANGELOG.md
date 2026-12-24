@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.4
+
+- Names the new sister skill Vibe Marketing and says what it does.
+
 ## 1.1.3
 
 - Names the new sister skill Vibe Researcher and says what it does.
