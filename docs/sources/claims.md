@@ -1,0 +1,58 @@
+# Sources
+
+For maintainers. Not loaded by agents. "Test PG" is an own run on a temporary PostgreSQL 19.0 server on Windows 11. "Model test" means that the request was given to the models without the file, and that at least one of them left the point out. All rows were checked on 2026-12-24.
+
+A line without a row is advice, not a fact.
+
+| File | Claim | Source URL or test |
+|---|---|---|
+| database | Two locks: grants and row security; a public client needs both | https://supabase.com/docs/guides/database/postgres/row-level-security |
+| database | Views use the rights of the owner unless `security_invoker = true` (15+); materialized views have no row security | https://www.postgresql.org/docs/current/rules-privileges.html ; `test/pg-access.test.mjs` |
+| database | `execute` for PUBLIC stays after `revoke ... from anon` | Test PG: `has_function_privilege` stays true |
+| database | A default for one schema cannot take away what is given for the whole database | https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html ; Test PG: true after the schema form, false after the global form |
+| database | Supabase changes the default rights, for new objects only | https://supabase.com/docs/guides/api/securing-your-api |
+| database | Policies are joined with OR; `as restrictive` for the second sign-in step | https://supabase.com/docs/guides/auth/auth-mfa ; https://www.postgresql.org/docs/current/sql-createpolicy.html |
+| database | Policies do not limit columns; grants do | https://www.postgresql.org/docs/current/ddl-rowsecurity.html ; `test/pg-access.test.mjs` |
+| database | Anonymous sign-ins have the role `authenticated` and the claim `is_anonymous` | https://supabase.com/docs/guides/auth/auth-anonymous |
+| database | A secret key skips row security only without a user token | https://supabase.com/docs/guides/api/api-keys |
+| database | `SET` stays on a pooled connection; `set_config(..., true)` ends with the transaction | https://www.postgresql.org/docs/current/functions-admin.html ; https://www.pgbouncer.org/features.html |
+| database | With no login, `user_id is distinct from auth.uid()` and `not exists (...)` can be true; `<>` is not | Test PG |
+| database | Private channels: policies on `realtime.messages`, public access can be switched off | https://supabase.com/docs/guides/realtime/authorization |
+| build | Email change, ending other sessions, daily limits, countries for SMS, replay of a webhook, guessing limits, one-statement claims | Model test: the 22 build tasks below |
+| build | Reset: same answer, stored hash, one use, end sessions | https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html |
+| build | Access tokens go on until they end; `session_id` | https://supabase.com/docs/guides/auth/sessions |
+| build | Webhook: a new signature time for each delivery, refuse old ones; events come in any order; `created` has whole seconds and is not for sorting | https://docs.stripe.com/webhooks |
+| build | Limit countries for SMS codes | https://www.twilio.com/docs/verify/preventing-toll-fraud |
+| build | CSV cells that start with `=`, `+`, `-`, `@`; a `'` in front. Not reliable after Excel saves the file again | https://owasp.org/www-community/attacks/CSV_Injection |
+| build | Props of a client component are sent to the browser | https://nextjs.org/docs/app/guides/data-security |
+| build | Proxies differ: Caddy drops `X-Forwarded-*` from visitors by default, an AWS load balancer adds to it | https://caddyserver.com/docs/caddyfile/directives/reverse_proxy ; https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html |
+| build | `Bearer undefined` when the variable is missing | JavaScript template strings; Model test |
+| leak | After a force push a commit stays reachable by its number, in forks and in pull requests | https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository |
+| leak | New Supabase keys do not end the old ones; order of the change; revoke the old JWT secret last | https://supabase.com/docs/guides/security/rotate-leaked-api-keys |
+| leak | Remove the DNS name before the thing behind it | https://learn.microsoft.com/en-us/azure/security/fundamentals/subdomain-takeover |
+| prove | With row security a write to a foreign row answers 200 or 204 and changes nothing | `test/two-users.test.mjs` ; Model test |
+| prove | A race hides behind closed connections, so all connections open first | `test/race.test.mjs` |
+| audit | What is only in the live database is not seen by a code review | Test below: four holes were only in the live database |
+
+## Model test, 24 December 2026
+
+Models: Claude Opus 5.6 and Claude Haiku 5.5, effort medium, no tools, requests without a hint at security.
+
+| Test | Without | With the text of the file |
+|---|---|---|
+| 22 build tasks, nothing missing in any run, Opus, 3 runs | 17 | 21 |
+| The same, Haiku, 2 runs | 14 | 21 |
+| 60 direct questions, all points right in every run, Opus, 3 runs | 57 | not run for all |
+| The 3 direct questions that Opus had missed, 3 runs | 0 | 3 |
+| 60 direct questions, all points right in every run, Haiku, 2 runs | 47 | not run for all |
+| 8 of the direct questions that Haiku had missed, 2 runs | 0 | 5 |
+| Full check of a running app with eight holes, Opus, 3 runs | 8, 8, 8 | 8, 8, 8 |
+| The same, Haiku, 3 runs | 4, 8, 8 | 8, 8, 8 |
+
+The full check ran with the installed skill, not with the text alone. No run reported a hole that was not there.
+
+The one build task that Opus still misses in one of three runs is the payment flow. The judge wanted a check of the checkout signature. That answer asked the payment provider for the payment instead, which is safe too.
+
+A first, longer version of this skill found the same eight holes but cost $0.55 to $0.91 a run. It was cut for that reason.
+
+A model wrote the requests from the rules, and a model judged the answers. The judge saw the list of points, not which side it judged.

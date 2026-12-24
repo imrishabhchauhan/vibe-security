@@ -1,0 +1,14 @@
+{
+  "name": "vibe-security",
+  "description": "Find and close security holes in web apps, in any stack, with scripts that prove who can reach what.",
+  "owner": {
+    "name": "Rishabh Chauhan"
+  },
+  "plugins": [
+    {
+      "name": "vibe-security",
+      "source": "./",
+      "description": "Find and close security holes in web apps, in any stack, with scripts that prove who can reach what."
+    }
+  ]
+}

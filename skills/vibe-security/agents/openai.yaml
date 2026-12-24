@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Vibe Security'
+  short_description: 'Find and close security holes, with proof'
+  default_prompt: 'Use $vibe-security to check if this app is secure. Report what is really open with proof and change nothing yet.'

@@ -1,0 +1,14 @@
+{
+  "name": "vibe-security",
+  "displayName": "Vibe Security",
+  "version": "1.0.0",
+  "description": "Find and close security holes in web apps, in any stack, with scripts that prove who can reach what.",
+  "author": {
+    "name": "Rishabh Chauhan",
+    "url": "https://github.com/imrishabhchauhan"
+  },
+  "homepage": "https://github.com/imrishabhchauhan/vibe-security",
+  "repository": "https://github.com/imrishabhchauhan/vibe-security",
+  "license": "MIT",
+  "keywords": ["security", "access-control", "row-level-security", "supabase", "audit"]
+}
