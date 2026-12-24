@@ -4,7 +4,7 @@ description: "Use before building, reviewing or answering anything where a stran
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 # Vibe Security
 

@@ -22,13 +22,13 @@ What gets left out most often, by feature:
 |---|---|
 | Coupon, credit, last seat | Check first, write later: ten requests at once all pass. Claim it in one statement: `update ... set used_by = $1 where code = $2 and used_by is null returning ...`, then give the credit in the same transaction |
 | Coupon or code entry | No limit on guessing, per account and per address |
-| Payment | The success page unlocks the product. Only the signed webhook, or a question to the payment service from the server, may do it, for this order, this amount and this user, and only when it says paid: a bank debit succeeds days later (`checkout.session.async_payment_succeeded`). Take the access away again after a refund, a dispute, a failed renewal or a cancellation |
+| Payment | The success page unlocks the product. Only the signed webhook, or a question to the payment service from the server, may do it, for this order, this amount and this user, and only when it says paid: a bank debit succeeds days later (`checkout.session.async_payment_succeeded`). Access follows the state at the payment service: it ends after a refund or a lost dispute, and after a cancellation or failed renewal when the paid time is over |
 | Webhook | A valid old message is sent again: keep the event ID, and, when the sender signs a time, refuse one that is older than a few minutes. Events come in the wrong order, and `created` counts only whole seconds: ask the service for the state of now |
 | Webhooks that you send | The customer enters an inside address (see "Fetching an address"). The signature has no time and only one secret: allow two for a while, so that it can be changed without a gap |
 | AI chat for visitors | The browser sends the model or the system text. No limit per visitor, no longest message, **no spending limit per day** |
 | AI with tools | The customer ID comes from the model. Take it from the session. Text in emails, contacts and documents can hold orders for the model, so sending, paying and deleting need a click by a person |
 | AI answer as Markdown | A picture address in the answer carries chat data to another server without a click. Show pictures from your own addresses only |
-| Export to CSV | Cells that begin with `=`, `+`, `-` or `@` run in a spreadsheet: put `'` in front and quote each cell |
+| Export to CSV | Cells that begin with `=`, `+`, `-` or `@` run in a spreadsheet: put `'` in front and quote each cell. Excel can drop the `'` when somebody saves the file again: offer .xlsx to people who edit it |
 | Import from a file | Owner, project and role in the file are wishes: the server sets or checks them. Limit rows and field length, not only the file size. The same file sent twice makes nothing double |
 | Live updates, notifications | Access is asked only when the connection opens. End it when somebody loses access, and check again after a reconnect. Send only after the change is saved |
 | Upload | The type is a claim of the browser, and SVG holds script. Encode pictures again or send files from another domain, choose the name yourself, limit the size where the file arrives |
