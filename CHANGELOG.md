@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2 (2026-12-24)
+
+- New in `servers`: SSH without an open door, and add-ons for coding agents.
+
 ## 1.1.1 (2026-12-24)
 
 - Corrected after a second review: access ends when the paid time is over, not at the moment of a cancellation. A `'` in front of a CSV cell can be lost when Excel saves the file again.

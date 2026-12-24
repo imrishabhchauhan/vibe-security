@@ -12,6 +12,7 @@ Ask for each key, laptop, package and pipeline: **if this one is stolen tonight,
 ## Traps
 - **Docker goes around the firewall.** A published port (`"5432:5432"`) is open to the internet, also when `ufw` allows only 22, 80 and 443. Databases and caches get no `ports` at all. What a program on the same server needs gets `127.0.0.1:` in front.
 - **"Only the addresses of our CDN" is half closed.** Other customers of the same CDN come from the same addresses. Prove that it is your own zone: a tunnel, or a client certificate of your own (not the shared one). Old DNS records still show the address of the server: change it after the move.
+- **SSH needs no open door,** also when it takes only keys: a hole in the SSH program itself is enough. Reach it through a private network (Tailscale, WireGuard) or the session service of the cloud. Keep the old way open until the new login was tried.
 - **A tag of a build action can move** to other code. Lock it: on GitHub with the lock file (`.github/workflows/actions.lock`, made by `gh actions-lock`), or with the full commit number: `uses: actions/checkout@<40 characters> # v6`. `git ls-remote https://github.com/actions/checkout refs/tags/v6` shows it. A workflow that you write has this from the start; when you cannot look it up, the first open point says so. Give the workflow `permissions` with read only, plus what it needs.
 - **A private package token in an image** stays readable in its layers, also when it came as `ARG` or `.npmrc` in an earlier step. Use `RUN --mount=type=secret`, and name the base image with its digest.
 - A workflow that runs code from strangers (a pull request from a fork) has no secrets and no right to write.
@@ -19,7 +20,7 @@ Ask for each key, laptop, package and pipeline: **if this one is stolen tonight,
 - An alarm for holes that goes to "the team" goes to nobody. Write one name, a second name, and the time limit.
 - **Backups in the same account die together with the system.** One stolen login deletes both. A copy goes to another account, with a lock that no role can lift before its date, and with its own key. The login that writes backups cannot delete or overwrite. The alarm comes from a place that waits for the file, because a script that did not run reports nothing.
 - A log that the app may change is no proof. The app may add lines and nothing else, and a copy leaves the system. Say how long it is kept and cut the table by month, so that old parts can go.
-- Laptops and coding agents do not hold production secrets. An agent that reads web pages, tickets or packages can be told by them to send what it can read.
+- Laptops and coding agents do not hold production secrets. An agent that reads web pages, tickets or packages can be told by them to send what it can read. A skill, MCP server or editor extension of a stranger is code with your rights: read it, and lock its version.
 
 ## Defaults
 **Changing a secret without a stop.** Each check accepts two values for a time: add the new one, let the sender use it, see in the log that the old one is no longer used, take the old one away. This holds for signing keys, webhook secrets, API keys and database logins (two users). Do it once for practice before it is needed.
