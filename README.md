@@ -125,10 +125,10 @@ We measured it on 24 December 2026 in three ways.
 
 **What an answer holds.** Normal requests that do not mention security, such as "write the compose file" or "let users import tasks". For each one there is a list of points that a security engineer would ask for. Claude Opus 5.6, the points that were really in the answer:
 
-| Test                                                                                                 | Without | With the skill |
-| ---------------------------------------------------------------------------------------------------- | ------- | -------------- |
-| 15 tasks that we wrote together with the rules (39 points, two runs)                                 | 65%     | 91%            |
-| 14 short tasks by Claude Sonnet 5.6. We did not look at them before this run (41 points, two runs)   | 29%     | 48%            |
+| Test                                                                                                   | Without | With the skill |
+| ------------------------------------------------------------------------------------------------------ | ------- | -------------- |
+| 15 tasks that we wrote together with the rules (39 points, two runs)                                   | 65%     | 91%            |
+| 14 short tasks by Claude Sonnet 5.6. We did not look at them before this run (41 points, two runs)     | 29%     | 48%            |
 | 14 tasks by GPT-6.1. We added three rows after a first look, so this is not blind (42 points, one run) | 52%     | 69%            |
 
 The second and the third row say more than the first. After the second test we added what was missing. The lists are strict: some points are more about good work than about security.
