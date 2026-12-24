@@ -10,7 +10,7 @@ They cost usage of your own account. A case belongs here when a strong model wit
 
 ## Last result
 
-24 December 2026, Claude Opus 5.6, 3 runs each way. The score goes from 0 to 1.
+24 December 2026, Claude Opus 5.6, 3 runs each way with version 1.0. Two more runs with version 1.1 gave 1.00 with the skill in each case. The score goes from 0 to 1.
 
 | Case                      | Without | With |
 | ------------------------- | ------- | ---- |
@@ -21,4 +21,4 @@ They cost usage of your own account. A case belongs here when a strong model wit
 
 The cases with 1.00 on both sides check that the skill does no harm: it does not call a public key a leak, and it stays out of a speed question.
 
-We tried two more cases, a public AI chat and a partner webhook. Here Opus did well without the skill in all three runs, so we did not keep them.
+We tried two more cases, a public AI chat and a partner webhook. Here Opus did well without the skill in all three runs, so we did not keep them. The same for an admin area without a second factor: Opus left it out in one test and not in the other.

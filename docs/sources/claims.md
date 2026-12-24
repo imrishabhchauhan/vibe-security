@@ -56,3 +56,25 @@ The one build task that Opus still misses in one of three runs is the payment fl
 A first, longer version of this skill found the same eight holes but cost $0.55 to $0.91 a run. It was cut for that reason.
 
 A model wrote the requests from the rules, and a model judged the answers. The judge saw the list of points, not which side it judged.
+| accounts | A phone number is given to a new person after 90 days at the earliest in India | Telecom regulator of India and Supreme Court of India, 2023, reported by the press |
+| accounts | Google: use `sub`, not the email address, as the key | https://developers.google.com/identity/openid-connect/reference |
+| accounts | Microsoft: never use the email claim to decide on access | https://learn.microsoft.com/en-us/entra/identity-platform/claims-validation |
+| accounts | Hundreds or thousands of people share one address on mobile networks, and are limited more often | https://blog.cloudflare.com/detecting-cgn-to-reduce-collateral-damage/ |
+| accounts | No change of passwords by date; at most 100 failed tries in a row | https://pages.nist.gov/800-63-4/sp800-63b.html |
+| accounts | Reset link: fixed address, not the `Host` header; referrer policy | https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html |
+| accounts | Admin area without a second factor | Model test: Opus left it out in 2 of 4 runs |
+| build | A checkout with a delayed way to pay ends before the money is there: `checkout.session.async_payment_succeeded` | https://docs.stripe.com/checkout/fulfillment |
+| database | Owners skip the policies unless `force row level security`; a definer function runs with the rights of its owner | https://www.postgresql.org/docs/current/ddl-rowsecurity.html ; https://www.postgresql.org/docs/current/sql-createfunction.html |
+| servers | Published ports go around `ufw` and are open to the outside by default; `127.0.0.1` in front | https://docs.docker.com/engine/network/packet-filtering-firewalls/ ; https://docs.docker.com/engine/network/port-publishing/ |
+| servers | The addresses of Cloudflare are shared by its customers; prove the zone; change the address of the server after the move | https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/ |
+| servers | Lock file for actions, or the full commit number; `permissions`; pull requests from forks | https://docs.github.com/en/actions/reference/security/secure-use |
+| servers | Secrets in a build: `ARG` and `ENV` stay in the image, secret mounts do not | https://docs.docker.com/build/building/secrets/ |
+| servers | pnpm 11 waits a day by itself; npm has `min-release-age` and a list for install scripts | https://pnpm.io/settings ; https://docs.npmjs.com/cli/v12/using-npm/config |
+| servers | About one in four of the used holes was used on or before the day it was published, first half of 2026 (23.43%) | VulnCheck, report for the first half of 2026 |
+| servers | A backup lock that not even the root login can lift | https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html |
+| servers | Logs for 180 days in India (CERT-In, April 2022); one year under the DPDP rules, main duties from May 2027 | Texts of law firms; the page of CERT-In could not be read on this day |
+| leak | 72 hours to the authority in the EU | https://eur-lex.europa.eu/eli/reg/2016/679/oj (Article 33) |
+| leak | 6 hours in India for the listed kinds of incidents | https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf (named by a reviewer, not read by us) ; texts of law firms |
+| grow | Certificates: 200 days since 15 March 2026, 100 from 15 March 2027, 47 from 15 March 2029 | https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days ; ballot SC-081v3 |
+| grow | RSA and elliptic curves of every size: deprecated after 2030, disallowed after 2035 | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf |
+| grow | The table by number of users | Advice, no source |

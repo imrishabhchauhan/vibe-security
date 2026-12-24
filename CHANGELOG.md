@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 (2026-12-24)
+
+Accounts, servers, and a plan for many people and many years.
+
+- New file `accounts`: phone numbers that get a new owner, Google and company logins that are found by email, limits that lock out a whole school, admin areas with a second factor, what staff may see and export.
+- New file `servers`: Docker ports that go around the firewall, addresses shared by all customers of a CDN, build actions that change, slow and fast updates of packages, backups that nobody can delete, changing a secret without a stop.
+- New file `grow`: which decisions are hard to change later, a risk round for each stage, who owns the domain, certificates that get shorter, encryption that gets old, and what is needed at the first user, at 10,000, 100,000 and a million.
+- New rows for imports, live updates, comments, request logs, encrypted fields, caches, customer pages, phone apps and deleting an account.
+- Corrected: a definer function has the rights of its owner; `force row level security` binds the owner of a table; a signature can only be refused by age when the sender signs a time.
+- Measured on two tests that other models wrote. The numbers are in the README.
+
 ## 1.0.2 (2026-12-24)
 
 - Names all four sister skills, says what each of them decides, and in which order they work on one job. Asked to check everything, it starts each one that fits and gives one list.

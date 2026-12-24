@@ -2,7 +2,7 @@
 name: audit
 owns: [order of a full check, commands of a full check, coverage of a large project, rank of findings, form of the report, checks before a release]
 open_when: "the user asks if the app is secure, wants a security check or review of a whole project, or goes live soon"
-not_here: {how to judge a test result: prove, rules for one feature: build, state of the live database: database}
+not_here: {how to judge a test result: prove, rules for one feature: build, rules for login and staff: accounts, state of the live database: database}
 ---
 # Full check
 
@@ -19,6 +19,7 @@ not_here: {how to judge a test result: prove, rules for one feature: build, stat
 5. **Ten at once** on money, credits, coupons and seats:
    `node S/race.mjs <url> --body body.json --header Authorization=A_TOKEN --check <url that shows the balance> --allow-writes`
 6. **From outside:** `node S/site-check.mjs <public address>`, the server's own address without the CDN, old subdomains, and versions with known holes (`npm audit` or the tool of the stack).
+7. **Size and years:** build workflow, containers, backups and alarms with `servers`; who owns the domain and the main accounts, and what is hard to change later, with `grow`. Ask the owner what the code cannot show, all at once.
 
 ## Traps
 - A clean read is not a clean system: files show the state somebody planned.
@@ -31,7 +32,7 @@ not_here: {how to judge a test result: prove, rules for one feature: build, stat
 | Level | Means |
 |---|---|
 | 1 | Without an account, or with a free one: data or money of others, more rights, code on the server. Stops the release |
-| 2 | The same, but only with a role, a stolen link or luck in timing. Before the release if you can |
+| 2 | The same, but only with a role, a stolen link or luck in timing. Before the release, and first the ones that reach everybody's data |
 | 3 | Makes another hole worse. After the release, with a date |
 
 **One finding:**

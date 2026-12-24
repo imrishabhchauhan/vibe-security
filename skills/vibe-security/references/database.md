@@ -16,7 +16,7 @@ Two locks stand in front of each object, and both count. **Grants** say which ro
 | Table | Grant and policies. The policies do not limit columns |
 | View | The rights of its owner, unless it has `security_invoker = true` (PostgreSQL 15 and later) |
 | Materialized view, foreign table | The grant only |
-| Function | `execute`, which everybody has by default. With `security definer` it also skips the policies |
+| Function | `execute`, which everybody has by default. With `security definer` it runs with the rights of its owner, and these mostly skip the policies |
 | Private bucket | Policies on `storage.objects`. A public bucket ignores them for reading |
 | Realtime broadcast and presence | Policies on `realtime.messages`, for channels opened with `private: true` |
 
@@ -28,7 +28,7 @@ Two locks stand in front of each object, and both count. **Grants** say which ro
 - An insert policy on a members table that only compares the user ID lets anybody join any team as owner. Joining goes through an invitation on the server.
 - Anonymous sign-ins have the role `authenticated`. "Signed in" is then no check at all; look at the `is_anonymous` claim, or at what the person bought.
 - A secret key skips row security only while the request carries no user token. With one it runs as that user, so a test done with both proves nothing about the key.
-- An address with the owner role or a role with BYPASSRLS, which most ORM setups use, skips every policy. Then only the WHERE in your code guards the rows.
+- An address with a role that has BYPASSRLS, or with the owner role (without `force row level security`), skips every policy. Most ORM setups use one of them. Then only the WHERE in your code guards the rows.
 - Behind a pooler in transaction mode, `SET app.tenant = ...` stays on the connection for the next customer. Use `set_config('app.tenant', ..., true)` inside the same transaction as the query.
 - `auth.uid()` in a policy is null for signed-out visitors. `user_id is distinct from auth.uid()` and `not exists (...)` then become true. Name the role with `to authenticated`.
 
@@ -49,5 +49,5 @@ grant execute on function public.add_credits(uuid, int) to service_role;
 
 ## Prove
 - `scripts/pg-access.sql` shows no OPEN line, and each CHECK line has a reason that somebody can say aloud. Fail: "I think the app does not use it."
-- As user B, ask the data API for each exposed table, view and function by name, with the public key. Fail: a row of somebody else, or a function that runs.
+- As user B, ask the data API for each exposed table, view and function by name, with the public key. Fail: a row of somebody else, or a function that shows or changes more than B may.
 - As user A, try to set the plan, the credits and the role of the own row. Fail: the row changed.

@@ -1,7 +1,7 @@
 {
   "name": "vibe-security",
   "displayName": "Vibe Security",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "Find and close security holes in web apps, in any stack, with scripts that prove who can reach what.",
   "author": {
     "name": "Rishabh Chauhan",

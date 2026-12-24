@@ -1,8 +1,8 @@
 ---
 name: build
-owns: [what each feature needs besides its function, sign-in and password change, invitations, payments and coupons, uploads and exports, messages that cost money, AI features, support access, webhooks]
-open_when: "you build or review sign-up, login, reset, email change, invitation, payment, coupon, upload, export, SMS or email sending, webhook, API key, admin tool or AI chat"
-not_here: {policies and grants: database, proof that it holds: prove, order of a full check: audit}
+owns: [what each feature needs besides its function, payments and coupons, uploads, imports and exports, live updates, webhooks in and out, AI features, encrypted fields, cached answers, customer pages, comments of users, request logs, phone apps, deleting an account]
+open_when: "you build or review any feature: payment, coupon, upload, import, export, live update, webhook, API key, AI chat, encrypted field, cache, comments, request log, customer page, phone app"
+not_here: {login and roles: accounts, policies and grants: database, proof that it holds: prove, order of a full check: audit}
 ---
 # Build it closed
 
@@ -20,24 +20,27 @@ What gets left out most often, by feature:
 
 | Feature | Left out |
 |---|---|
-| Profile and settings | A new **email address** takes effect at once. Whoever sits at an open laptop then owns the account. Ask for the password, send a link to the new address, tell the old one, change it only after the click |
-| Password reset or change | **Other sessions stay signed in.** End them all, and tell the user by email. The same answer for known and unknown addresses, a stored hash of the token, one use |
-| Removed or blocked user | Access tokens go on working until they end, often an hour. For actions that matter, look at the session or the account in the database |
-| Invitation | The role from the form is higher than the role of the person who invites. The link is accepted by another email address |
 | Coupon, credit, last seat | Check first, write later: ten requests at once all pass. Claim it in one statement: `update ... set used_by = $1 where code = $2 and used_by is null returning ...`, then give the credit in the same transaction |
 | Coupon or code entry | No limit on guessing, per account and per address |
-| Payment | The success page unlocks the product. Only the signed webhook, or a question to the payment service from the server, may do it, for this order, this amount and this user |
-| Webhook | A valid old message is sent again: keep the event ID, and refuse a signature that is older than a few minutes. Events come in the wrong order, and `created` counts only whole seconds: ask the service for the state of now |
-| SMS code | Expensive numbers in countries without customers: allow the countries you serve, limit per number, per address and **per day in total**, with an alarm. Cancel the code after five wrong tries |
+| Payment | The success page unlocks the product. Only the signed webhook, or a question to the payment service from the server, may do it, for this order, this amount and this user, and only when it says paid: a bank debit succeeds days later (`checkout.session.async_payment_succeeded`). Take the access away again after a refund, a dispute, a failed renewal or a cancellation |
+| Webhook | A valid old message is sent again: keep the event ID, and, when the sender signs a time, refuse one that is older than a few minutes. Events come in the wrong order, and `created` counts only whole seconds: ask the service for the state of now |
+| Webhooks that you send | The customer enters an inside address (see "Fetching an address"). The signature has no time and only one secret: allow two for a while, so that it can be changed without a gap |
 | AI chat for visitors | The browser sends the model or the system text. No limit per visitor, no longest message, **no spending limit per day** |
 | AI with tools | The customer ID comes from the model. Take it from the session. Text in emails, contacts and documents can hold orders for the model, so sending, paying and deleting need a click by a person |
 | AI answer as Markdown | A picture address in the answer carries chat data to another server without a click. Show pictures from your own addresses only |
-| Export to CSV | Cells that begin with `=`, `+`, `-` or `@` run in a spreadsheet: put `'` in front |
+| Export to CSV | Cells that begin with `=`, `+`, `-` or `@` run in a spreadsheet: put `'` in front and quote each cell |
+| Import from a file | Owner, project and role in the file are wishes: the server sets or checks them. Limit rows and field length, not only the file size. The same file sent twice makes nothing double |
+| Live updates, notifications | Access is asked only when the connection opens. End it when somebody loses access, and check again after a reconnect. Send only after the change is saved |
 | Upload | The type is a claim of the browser, and SVG holds script. Encode pictures again or send files from another domain, choose the name yourself, limit the size where the file arrives |
 | Fetching an address for a user | A redirect or a name leads to an inside address. Check each hop after the name is resolved, limit size and time |
-| Support signs in as a user | No log of who and when, no limit in time, staff can enter accounts with more rights than their own |
+| Encrypted field | The name of the key does not stand with the value (`k2:...`), so the key can never be changed. Bind the value to its row (additional data), or it can be copied to another one. To search, store a keyed hash (HMAC): a plain hash of a phone or ID number is guessed in minutes |
+| Cached answer | The key has no user, company or role, or the CDN stores it: one person gets the page of another. Test it with two logged-in users at the same address |
+| Pages or HTML of customers | On a subdomain of the app they can set cookies for the app and count as the same site. Use a second domain. Keep back names such as `admin`, `mail` and `login`, and do not give a name that was given up to the next customer |
+| Phone app | No smallest version that the server still accepts, and no switch on the server for each feature. Both must be in the first release: later the old app cannot learn it |
+| Delete my account | Files, search, mail tool, payment service and other copies stay. After a restore from backup the person is back: keep the list of deleted IDs and delete again |
 | Customer API keys | Stored readable. Keep a hash, show the key once, give it a prefix that people can recognize, one switch per key |
-| Error reports | Login headers, cookies, tokens in addresses and form fields go to another company: remove them before sending |
+| Comments, posts, Markdown of users | Pictures from other servers show each reader's address to a stranger: load them through your own server. Clean the finished HTML with a list of what is allowed, not the Markdown. Reading and writing both ask: may this person see this project? |
+| Request logs, error reports | They keep login headers, cookies, tokens in addresses (`?token=`) and form fields, often at another company. Write a list of what is logged, not of what is hidden, the route instead of the full address, and an end date |
 
 ## Defaults
 - A page, a layout and a route are separate doors. The check lives in one function next to the data (`getInvoice(user, id)`) and each door calls it.

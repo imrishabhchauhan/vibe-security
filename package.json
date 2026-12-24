@@ -1,6 +1,6 @@
 {
   "name": "vibe-security",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "description": "A skill that teaches AI coding agents to find and close security holes, with scripts that prove who can reach what.",
   "type": "module",
