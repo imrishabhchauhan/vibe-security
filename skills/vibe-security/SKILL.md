@@ -4,7 +4,7 @@ description: "Use before building, reviewing or answering anything where a stran
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 # Vibe Security
 
@@ -25,7 +25,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 
 "This is fine" is a full result. Say why in one line and stop. Do not add locks that nobody needs.
 
-**Where this skill ends.** Row security that is slow, limits against load and safe schema changes belong to the skill `vibe-performance`, if it is installed; the words and the look of a sign-in screen to `vibe-ui`. After a hack, what Google still shows of it belongs to `vibe-seo`, the way in stays here. Row security that lets the wrong person in stays here. When a feature needs several, this skill decides what is allowed, the others how fast and how it looks.
+**Where this skill ends.** Row security that is slow, limits against load and safe schema changes belong to the skill `vibe-performance`, if it is installed; the words and the look of a sign-in screen to `vibe-ui`; the text of its emails and SMS to `vibe-copywriting`. What a screen or a message may reveal is decided here. After a hack, what Google still shows of it belongs to `vibe-seo`, the way in stays here. Row security that lets the wrong person in stays here. When a feature needs several, this skill comes first and decides what is allowed, the others how fast it is, how it looks and what it says. Asked to check everything, start each of them that fits and give one list: every fault once, worst first.
 
 ## 2. Rules for the work
 

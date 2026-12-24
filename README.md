@@ -90,7 +90,7 @@ A status code is not a proof: many systems answer 200 to a write that changed no
 
 ## The family
 
-Each skill says where it ends, so one job starts one skill. They also work alone.
+Each skill has one job. It says where that job ends and which skill goes on. A job with several sides starts several of them. Each one also works alone.
 
 | You say                                                                                | Skill                                                                    |
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -101,6 +101,14 @@ Each skill says where it ends, so one job starts one skill. They also work alone
 | "Why are we not on Google?" "We change our domain." "ChatGPT never names us."          | [Vibe SEO](https://github.com/imrishabhchauhan/vibe-seo)                 |
 
 All five with one command: [Vibe Skills](https://github.com/imrishabhchauhan/vibe-skills).
+
+**How Vibe Security works with the others:**
+
+- **A new feature:** Vibe Security comes first and decides what is allowed. The others decide how fast it is, how it looks and what it says.
+- **Sign-in and password reset:** what a screen or a message may reveal is decided here. Vibe UI makes the screen, Vibe Copywriting writes the email.
+- **Row security** that lets the wrong person in belongs here. Row security that is slow belongs to Vibe Performance.
+- **After a hack:** the way in is closed here. What Google still shows of it belongs to Vibe SEO.
+- **A full check** with several of them gives one list: each fault once, the worst first.
 
 It also works beside the security review that your agent may already have, such as `/security-review` in Claude Code. That command reads the changes of a branch. This skill is for building the feature and for proof on the running system.
 
