@@ -1,12 +1,16 @@
 #!/usr/bin/env node
-// Looks at a running site from outside: https, cookies, other origins, frames, files that should not be there. GET requests only.
+// Looks at a running site from outside: https, cookies, other origins, frames, files that should not be there, and the DNS record
+// that protects its name in email. GET requests and DNS questions only.
+import { resolveTxt } from 'node:dns/promises';
+import { isIP } from 'node:net';
 import { headersFromEnv, print, request, runMain, table, usageError, wholeNumber } from './lib.mjs';
 
 const USAGE = `Usage: node site-check.mjs <url> [--header Cookie=USER_A] [--api /api/me] [--timeout MS] [--json]
 
   --header H=NAME   header H, value from environment variable NAME. Sign in with a test account, so that the page with the session is checked
   --api PATH        an address that answers with personal data, for the check of other origins (repeatable)
-Only for a site you own or may test. It sends about 20 GET requests, redirects are not followed, nothing is changed.
+Only for a site you own or may test. It sends about 20 GET requests and asks DNS for the
+DMARC record, redirects are not followed, nothing is changed.
 OPEN = proven from outside. CHECK = read it and decide. "clear" means only that none of these checks matched: rights are not
 tested here (two-users.mjs does that).
 Exit code: 0 clear, 1 OPEN, 2 CHECK or the site gave no answer.`;
@@ -70,6 +74,38 @@ export function judgePolicy(headers) {
   return found;
 }
 
+/** DMARC of the host, or of the nearest name above it. `ask` is the DNS question, so that a test can answer it. */
+export async function judgeMail(host, ask = resolveTxt) {
+  if (isIP(host.replace(/^\[|\]$/g, '')) || !host.includes('.') || /\.(?:local|localhost|test|internal|example|invalid)$/i.test(host))
+    return [];
+  const labels = host.replace(/\.$/, '').split('.');
+  for (let i = 0; i < labels.length - 1; i++) {
+    const name = labels.slice(i).join('.');
+    let records;
+    try {
+      records = (await ask(`_dmarc.${name}`)).map((parts) => parts.join('')).filter((x) => /^v=DMARC1\b/i.test(x));
+    } catch (error) {
+      // No record is an answer. Everything else is a question that nobody answered.
+      if (!['ENOTFOUND', 'ENODATA'].includes(error.code))
+        return [['CHECK', `mail: DNS gave no answer for _dmarc.${name} (${error.code}). Ask again, this says nothing about the record`]];
+      continue;
+    }
+    if (!records.length) continue;
+    if (records.length > 1) return [['CHECK', `mail: ${name} has ${records.length} DMARC records, so none of them counts`]];
+    const tag = (key) => new RegExp(`;\\s*${key}\\s*=\\s*(\\w+)`, 'i').exec(records[0])?.[1].toLowerCase();
+    const policy = tag('p') ?? 'none',
+      below = tag('sp') ?? policy;
+    if (i > 0 && below === 'none')
+      return [
+        ['CHECK', `mail: the DMARC record of ${name} only watches this name (${tag('sp') ? 'sp' : 'p'}=none): it does not stop false mail`],
+      ];
+    if (i > 0) return [];
+    if (policy === 'none') return [['CHECK', `mail: the DMARC record of ${name} only watches (p=none): it does not stop false mail`]];
+    return below === 'none' ? [['CHECK', `mail: sp=none leaves every name below ${name} open for false mail`]] : [];
+  }
+  return [['CHECK', `mail: ${host} has no DMARC record: anybody can send mail with this name as the sender`]];
+}
+
 const names = { type: 'string', multiple: true };
 runMain(
   import.meta.url,
@@ -99,6 +135,7 @@ runMain(
       if (!page.headers['strict-transport-security'])
         add(start.pathname, [['CHECK', 'no Strict-Transport-Security: the first visit can be caught over plain http']]);
     }
+    add('DNS', await judgeMail(start.hostname));
     for (const target of [start.href, ...(values.api ?? [])]) {
       if (new URL(target, start).origin !== start.origin)
         throw usageError('--api must be on the same site, because it gets the same login');

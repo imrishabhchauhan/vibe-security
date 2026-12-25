@@ -4,7 +4,7 @@ description: "Use before building, reviewing or answering anything where a stran
 license: MIT
 metadata:
   author: Rishabh Chauhan
-  version: "1.1.4"
+  version: "1.2.0"
 ---
 # Vibe Security
 
@@ -56,7 +56,7 @@ This file is only a map. **Two steps come first, before you write or answer:**
 | You build or review any feature: payment, coupon, upload, import, export, live update, webhook, API key, AI chat, encrypted field, cache, comments, request log, customer page, phone app | `references/build.md` |
 | You build or review sign-up, login, SMS code, passkey, Google or company login, reset, email change, invitation, session, role, an admin area, or what staff may see and export | `references/accounts.md` |
 | The app uses Supabase or PostgreSQL with row security, a browser talks to the database API, or you add a table, view, function, policy, bucket or channel | `references/database.md` |
-| You write or review a server, container, firewall, CDN, build or deploy workflow, package update, backup, security log or alarm, or decide where secrets live | `references/servers.md` |
+| You write or review a server, container, firewall, CDN, build or deploy workflow, package update, backup, security log or alarm, set up a domain for mail, or decide where secrets live | `references/servers.md` |
 | You must know if something is really open or really closed: before a release, after a fix, or when a finding comes only from reading code | `references/prove.md` |
 | The user asks if the app is secure, wants a security check or review of a whole project, or goes live soon | `references/audit.md` |
 | A key, token or password was public or sent to the wrong place, an account or server may be taken over, a colleague leaves, or an old service or domain is switched off | `references/leak.md` |
@@ -73,7 +73,7 @@ They are in this skill's folder, not in the project: run `node <folder of this f
 | `scripts/pg-access.sql` | Read-only: tables, columns, policies, views, functions and buckets that outside roles can reach in the live database |
 | `node scripts/secret-scan.mjs <built files>` | Keys in the built browser files; `--url` reads a live site, `--git` the whole history |
 | `node scripts/entry-points.mjs <folder>` | Each server action, route and edge function (Next.js, Supabase), with the check that is seen in it |
-| `node scripts/site-check.mjs <url>` | From outside: cookies, other origins, frames, forgotten files, source maps |
+| `node scripts/site-check.mjs <url>` | From outside: cookies, other origins, frames, forgotten files, source maps, false mail in your name |
 
 Run a script with `--help` for its options. "Clear" and "closed" mean that these tests found nothing. Exit code 2 means that the script could not tell: that is not a pass.
 

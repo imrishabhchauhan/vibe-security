@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { judgeMail } from '../skills/vibe-security/scripts/site-check.mjs';
 import { run } from './helpers/run.mjs';
 import { reply, serve } from './helpers/servers.mjs';
 
@@ -103,4 +104,27 @@ test('no answer, a redirect and an error page are not a pass', async () => {
   assert.equal((await run('site-check.mjs', ['http://127.0.0.1:1/'])).code, 2);
   assert.match((await check(() => [302, '', { location: '/login' }])).stderr, /moves to \/login/);
   assert.equal((await check(() => [500, 'error', {}])).code, 2);
+});
+
+test('mail: the DMARC record of the name, or of the name above it', async () => {
+  const zone =
+    (records, code = 'ENOTFOUND') =>
+    async (name) => {
+      if (records[name]) return records[name].map((x) => [x.slice(0, 9), x.slice(9)]);
+      throw Object.assign(new Error('no'), { code });
+    };
+  const says = async (host, records, code) => (await judgeMail(host, zone(records, code))).map((x) => x[1]).join();
+  const closed = { '_dmarc.acme.io': ['v=DMARC1; p=reject; rua=mailto:a@acme.io'] };
+  assert.equal(await says('acme.io', closed), '');
+  assert.equal(await says('app.acme.io', closed), '', 'the name above counts');
+  assert.match(await says('acme.io', {}), /has no DMARC record/);
+  assert.match(await says('acme.io', {}, 'ENODATA'), /has no DMARC record/);
+  assert.match(await says('acme.io', { '_dmarc.acme.io': ['google-site-verification=1'] }), /has no DMARC record/);
+  assert.match(await says('acme.io', {}, 'ETIMEOUT'), /gave no answer/, 'no answer is not the same as no record');
+  assert.match(await says('acme.io', { '_dmarc.acme.io': ['v=DMARC1; p=none'] }), /only watches/);
+  const half = { '_dmarc.acme.io': ['v=DMARC1; p=quarantine; sp=none'] };
+  assert.match(await says('acme.io', half), /sp=none leaves/);
+  assert.match(await says('app.acme.io', half), /only watches this name \(sp=none\)/);
+  assert.match(await says('acme.io', { '_dmarc.acme.io': ['v=DMARC1; p=reject', 'v=DMARC1; p=none'] }), /2 DMARC records/);
+  for (const host of ['127.0.0.1', '[::1]', 'localhost', 'shop.test']) assert.equal(await says(host, {}), '', host);
 });

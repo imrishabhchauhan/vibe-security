@@ -76,7 +76,7 @@ They also work without an agent, for example in CI. The `.mjs` files explain the
 | `pg-access.sql`    | What outside roles can reach in the live PostgreSQL or Supabase database. Read-only                   |
 | `secret-scan.mjs`  | Secret keys in the built browser files, on the live site and in the whole git history                 |
 | `entry-points.mjs` | Each server action, route and edge function of a Next.js or Supabase project, with the check it makes |
-| `site-check.mjs`   | What a stranger sees: cookies, other origins, frames, forgotten files, source maps                    |
+| `site-check.mjs`   | What a stranger sees: cookies, other origins, frames, forgotten files, source maps, mail in your name |
 
 ```
 $ node two-users.mjs requests.json --base https://test.example.com --user-a Authorization=A --user-b Authorization=B --allow-writes

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-25)
+
+- New in `servers`: strangers who send mail in the name of your domain, and the safe way to close it. Asked what a list of 20 finished points leaves out, two models named it in 0 of 8 answers.
+- `site-check.mjs` reads the DMARC record of the site's domain, and says so when DNS gives no answer.
+- New in `build`: the app switcher of a phone shows the last screen, with the salary or the bank account.
+
 ## 1.1.4
 
 - Names the new sister skill Vibe Marketing and says what it does.

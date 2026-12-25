@@ -18,7 +18,7 @@ not_here: {how to judge a test result: prove, rules for one feature: build, rule
    `node S/two-users.mjs requests.json --base <test url> --user-a Authorization=A_TOKEN --user-b Authorization=B_TOKEN --all apikey=PUBLIC_KEY --allow-writes`. Send some straight to the data API, not only to the app.
 5. **Ten at once** on money, credits, coupons and seats:
    `node S/race.mjs <url> --body body.json --header Authorization=A_TOKEN --check <url that shows the balance> --allow-writes`
-6. **From outside:** `node S/site-check.mjs <public address>`, the server's own address without the CDN, old subdomains, and versions with known holes (`npm audit` or the tool of the stack).
+6. **From outside:** `node S/site-check.mjs <public address>`, the server's own address without the CDN, old subdomains, false mail in the name of each domain (see `servers`), and versions with known holes (`npm audit` or the tool of the stack).
 7. **Size and years:** build workflow, containers, backups and alarms with `servers`; who owns the domain and the main accounts, and what is hard to change later, with `grow`. Ask the owner what the code cannot show, all at once.
 
 ## Traps

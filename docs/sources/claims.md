@@ -78,3 +78,6 @@ A model wrote the requests from the rules, and a model judged the answers. The j
 | grow | Certificates: 200 days since 15 March 2026, 100 from 15 March 2027, 47 from 15 March 2029 | https://www.digicert.com/blog/tls-certificate-lifetimes-will-officially-reduce-to-47-days ; ballot SC-081v3 |
 | grow | RSA and elliptic curves of every size: deprecated after 2030, disallowed after 2035 | https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf |
 | grow | The table by number of users | Advice, no source |
+| servers | DMARC: at least a month of `none`, then as long of `quarantine`; DKIM, not only SPF; no `reject` where people write to mailing lists; `sp` | https://www.rfc-editor.org/rfc/rfc9989.txt (7.4, May 2026) |
+| servers | Lists for servers leave out false mail in your name | Model test, 25 December 2026: a list of 20 finished points, "what is missing?". Named in 0 of 8 answers (two models, with and without version 1.1.4), in 9 of 12 with version 1.2.0 |
+| build | The app switcher shows the last screen | Model test, 25 December 2026: a payslip screen hid it in 1 of 3 answers without the skill, for each of two models |

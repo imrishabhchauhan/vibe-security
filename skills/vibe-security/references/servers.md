@@ -1,7 +1,7 @@
 ---
 name: servers
-owns: [servers and containers, the way around the CDN, packages and updates, build pipeline, place and change of secrets, security logs and alarms, backups that nobody can delete]
-open_when: "you write or review a server, container, firewall, CDN, build or deploy workflow, package update, backup, security log or alarm, or decide where secrets live"
+owns: [servers and containers, the way around the CDN, packages and updates, build pipeline, place and change of secrets, security logs and alarms, backups that nobody can delete, false mail in your name]
+open_when: "you write or review a server, container, firewall, CDN, build or deploy workflow, package update, backup, security log or alarm, set up a domain for mail, or decide where secrets live"
 not_here: {speed and size of servers: grow, a secret that already got out: leak, rights in the database: database}
 ---
 # Servers, build and packages
@@ -19,6 +19,10 @@ Ask for each key, laptop, package and pipeline: **if this one is stolen tonight,
 - **New package versions are the way in for stolen packages, old ones for known holes.** So two speeds. Normal: wait one day to one week (pnpm 11 waits a day by itself, npm has `min-release-age`), and install scripts run only from a list. A hole that is used and can be reached from outside: the same day. About one in four of the used holes was used on or before the day it was published (first half of 2026).
 - An alarm for holes that goes to "the team" goes to nobody. Write one name, a second name, and the time limit.
 - **Backups in the same account die together with the system.** One stolen login deletes both. A copy goes to another account, with a lock that no role can lift before its date, and with its own key. The login that writes backups cannot delete or overwrite. The alarm comes from a place that waits for the file, because a script that did not run reports nothing.
+- **Strangers can write mail as your domain,** also to your customers with a false invoice, until a DMARC record says what to do with it. Lists for servers leave this out. Each domain you own needs the record:
+  - Sends nothing: `v=spf1 -all` and `p=reject` today.
+  - Sends mail: first each sender (mailbox, app, newsletter, support desk) signs with DKIM for your domain, because SPF alone breaks when mail is forwarded. Then `p=none` with a mailbox for the reports that somebody reads, `quarantine`, `reject`. The standard (RFC 9989) says at least a month for each of the first two, and no `reject` where staff write to mailing lists.
+  - `sp=none` leaves each subdomain open. No record stops a similar name (`acme-billing.io`) or a stolen mailbox.
 - A log that the app may change is no proof. The app may add lines and nothing else, and a copy leaves the system. Say how long it is kept and cut the table by month, so that old parts can go.
 - Laptops and coding agents do not hold production secrets. An agent that reads web pages, tickets or packages can be told by them to send what it can read. A skill, MCP server or editor extension of a stranger is code with your rights: read it, and lock its version.
 
@@ -35,4 +39,5 @@ Ask for each key, laptop, package and pipeline: **if this one is stolen tonight,
 - From another network, try each port of the server, and ask its own address for the site without the CDN. Fail: an answer.
 - With the login that production uses, try to delete a test file in the backup place, and a test line in the log. Fail: it is gone.
 - Restore last night's backup in an empty place that has no keys for mail and payments, count users and orders, then delete the copy. Fail: nobody has done it this quarter.
+- Ask DNS for `_dmarc.` in front of each domain you own, also the unused ones. Fail: no record, or `p=none` for more than three months.
 - Change one signing key in the test system while requests run. Fail: one of them is refused.
